@@ -1,0 +1,46 @@
+@startuml
+
+hide methods
+skinparam classAttributeIconSize 0
+
+class Cinema {
+  id : int
+  nome : string
+  endereco : string
+  cidade : string
+  estado : string
+  capacidade : int
+}
+
+class Filme {
+  id : int
+  titulo : string
+  genero : string
+  duracao : int
+  classificacao : string
+}
+
+class Sessao {
+  id : int
+  data : date
+  horario : time
+  publico : int
+}
+
+class Ator {
+  id : int
+  nome : string
+}
+
+class Diretor {
+  id : int
+  nome : string
+}
+
+Cinema "1" --> "0..*" Sessao : possui
+Filme "1" --> "0..*" Sessao : pertence
+
+Filme "1" --> "0..*" Ator : elenco
+Filme "1" --> "1" Diretor : dirigido por
+
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+start
+:Funcionário seleciona opção para cadastrar filme;
+:Exibe lista de filmes cadastrados;
+:Funcionário informa dados do filme (título, duração, gênero, classificação);
+:Valida dados (não vazio, duração > 0);
+if (dados válidos?) then (sim)
+  :Salva filme no banco;
+  :Exibe mensagem de sucesso;
+else (não)
+  :Exibe erro de validação;
+endif
+stop
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+actor Funcionario
+participant FilmeView
+participant FilmeController
+participant FilmeService
+participant FilmeRepository
+participant Database
+
+Funcionario -> FilmeView: seleciona cadastrar filme
+FilmeView -> FilmeController: cadastrar_filme(titulo, duracao, genero, classificacao)
+FilmeController -> FilmeService: cadastrar_filme(...)
+FilmeService -> FilmeService: validar_dados(...)
+FilmeService -> FilmeRepository: salvar(filme)
+FilmeRepository -> Database: INSERT INTO filmes
+Database --> FilmeRepository: id gerado
+FilmeRepository --> FilmeService: filme salvo
+FilmeService --> FilmeController: filme
+FilmeController --> FilmeView: sucesso
+FilmeView --> Funcionario: mensagem de sucesso
+@enduml

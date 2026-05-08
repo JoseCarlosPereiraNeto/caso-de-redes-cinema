@@ -1,0 +1,14 @@
+@startuml
+start
+:Funcionario informa cinema;
+:Funcionario informa filme;
+:Funcionario informa sala, data e horario;
+:Sistema confere se ha conflito de horario;
+if (Pode cadastrar?) then (sim)
+  :Sistema registra a sessao;
+  :Sistema mostra confirmacao;
+else (nao)
+  :Sistema mostra aviso de conflito;
+endif
+stop
+@enduml
