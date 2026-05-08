@@ -1,3 +1,6 @@
+Aluno: José Carlos Pereira Neto
+RA: 24000209
+
 # Sistema para Rede de Cinemas
 
 Projeto acadêmico de Engenharia de Software baseado no caso **Rede de Cinemas**.
